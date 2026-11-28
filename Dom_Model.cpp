@@ -1,27 +1,27 @@
-//DOM-BGJP-Model.cpp - Projeto DominÛ
+//DOM-BGJP-Model.cpp - Projeto Domin√≥
 //23/08/2025 - Grupo: BGJP
-//Bruno Barreto Ferreira Le„o
+//Bruno Barreto Ferreira Le√£o
 //Guilherme Pereira de Rivoredo
-//Jo„o Paulo Vieira Costa
+//Jo√£o Paulo Vieira Costa
 //Pedro Henrique Freire Pereira
 
-#include "Dom_BGJP_Model.h"
+#include "Dom_Model.h"
 #define MAX_NUM 6
 
-//Matrizes que est„o no Model.h
+//Matrizes que est√£o no Model.h
 peca pecas[28];
 mesa mesas[28];
 
-int qtmesa = 0; //quantidade de peÁas na mesa
-char jogatual;  //jogador atual que ir· jogar
+int qtmesa = 0; //quantidade de pe√ßas na mesa
+char jogatual;  //jogador atual que ir√° jogar
 int mesaE = -1; //extremidade esquerda de mesa
 int mesaD = -1; //extremidade direita de mesa
 int mostrarPecasJ1 = 1; // 1 = mostrar, 0 = esconder
 int mostrarPecasJ2 = 1;
-int contraMaquina = 0;  // 0 = jogador 2 humano, 1 = m·quina
+int contraMaquina = 0;  // 0 = jogador 2 humano, 1 = m√°quina
 
 
-//Cria as peÁas para o jogo
+//Cria as pe√ßas para o jogo
 void criarPecas()
 {
     int index = 0;
