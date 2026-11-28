@@ -1,17 +1,17 @@
-//DOM-BGJP-View.cpp - Projeto DominÛ
+//DOM-BGJP-View.cpp - Projeto Domin√≥
 //29/08/2025 - Grupo: BGJP
-//Bruno Barreto Ferreira Le„o
+//Bruno Barreto Ferreira Le√£o
 //Guilherme Pereira de Rivoredo
-//Jo„o Paulo Vieira Costa
+//Jo√£o Paulo Vieira Costa
 //Pedro Henrique Freire Pereira
 
 #include <stdio.h>
 #include <ctype.h>
 #include <stdlib.h>
-#include "Dom_BGJP_View.h"
+#include "Dom_View.h"
 
 
-//Faz a apresentaÁ„o das peÁas na tela
+//Faz a apresenta√ß√£o das pe√ßas na tela
 void apresentarPecas()
 {
     printf("Pecas:");
@@ -49,7 +49,7 @@ void menuInicial() {
                 jogar();
                 break;
 
-            case 2: // J1 vs M·quina
+            case 2: // J1 vs M√°quina
                 contraMaquina = 1;
                 jogar();
                 break;
@@ -102,12 +102,12 @@ void menuInicial() {
 }
 
 
-//menu de controle das aÁıes do jogador
+//menu de controle das a√ß√µes do jogador
 void menuJogo()
 {
     if (contraMaquina && jogatual == '2') {
-        jogadaMaquina();   // M·quina joga
-        return;            // Sai, o prÛximo turno j· ser· do jogador
+        jogadaMaquina();   // M√°quina joga
+        return;            // Sai, o pr√≥ximo turno j√° ser√° do jogador
     }
     
     char opcao;
@@ -193,7 +193,7 @@ void menuJogo()
     } while(opcao != 'S');
 }
 
-//Faz a apresentaÁ„o da mesa,ou seja,as peÁas que foram jogadas e as extremidades da mesa
+//Faz a apresenta√ß√£o da mesa,ou seja,as pe√ßas que foram jogadas e as extremidades da mesa
 void apresentarMesa() {
     printf("\n=============================================================================================================\n");
 	printf("Mesa: ");
@@ -233,7 +233,7 @@ void esperarEnter()
     }
 }
 
-//esconde ou mostra as peÁas do jogador
+//esconde ou mostra as pe√ßas do jogador
 void alternarVisualizacaoPecas()
 {
     if (jogatual == '1')
