@@ -1,14 +1,14 @@
-//DOM-BGJP-Main.cpp - Projeto DominÛ
+//DOM-BGJP-Main.cpp - Projeto Domin√≥
 //23/08/2025 - Grupo: BGJP
-//Bruno Barreto Ferreira Le„o
+//Bruno Barreto Ferreira Le√£o
 //Guilherme Pereira de Rivoredo
-//Jo„o Paulo Vieira Costa
+//Jo√£o Paulo Vieira Costa
 //Pedro Henrique Freire Pereira
 
-#include "Dom_BGJP_Model.cpp"
-#include "Dom_BGJP_Controller.cpp"
+#include "Dom_Model.cpp"
+#include "Dom_Controller.cpp"
 
-//FunÁ„o Principal
+//Fun√ß√£o Principal
 main() 
 {
    criarPecas();
