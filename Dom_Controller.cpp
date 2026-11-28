@@ -1,16 +1,16 @@
-//DOM-BGJP-Controller.cpp - Projeto DominÛ
+//DOM-BGJP-Controller.cpp - Projeto Domin√≥
 //23/08/2025 - Grupo: BGJP
-//Bruno Barreto Ferreira Le„o
+//Bruno Barreto Ferreira Le√£o
 //Guilherme Pereira de Rivoredo
-//Jo„o Paulo Vieira Costa
+//Jo√£o Paulo Vieira Costa
 //Pedro Henrique Freire Pereira
 
 #include <stdlib.h>
 #include <time.h>
-#include "Dom_BGJP_Controller.h"
-#include "Dom_BGJP_View.cpp"
+#include "Dom_Controller.h"
+#include "Dom_View.cpp"
 
-//Faz o embaralhamento das peÁas
+//Faz o embaralhamento das pe√ßas
 void embaralharPecas()
 {
     static int initialized = 0;
@@ -29,12 +29,12 @@ void embaralharPecas()
     }
 }
 
-//faz o preparo das peÁas e da mesa,afim de evitar erros
+//faz o preparo das pe√ßas e da mesa,afim de evitar erros
 void prepararJogo()
 {
 	embaralharPecas();
 
-	//Define o status de todas as peÁas para Null,ou seja,a peÁa NAO pertence a nenhum jogador
+	//Define o status de todas as pe√ßas para Null,ou seja,a pe√ßa NAO pertence a nenhum jogador
 	for(int i = 0; i < 28; i++)
 	{
 		pecas[i].status=NULL;
@@ -47,7 +47,7 @@ void prepararJogo()
 	    mesas[i].ladoE = -1;
     }
 
-	//distribuiÁ„o das peÁas para os jogadores
+	//distribui√ß√£o das pe√ßas para os jogadores
 	for(int i=0;i<7;i++) //jogador 1
 	{
 		pecas[i].status='1';
@@ -59,7 +59,7 @@ void prepararJogo()
 	}
 }
 
-//decide com base nos criterios fornecidos,qual jogador far· o primeiro lance
+//decide com base nos criterios fornecidos,qual jogador far√° o primeiro lance
 char primeiroLance()
 {
     // Maiores duplas (ex: 6|6, 5|5) encontradas para cada jogador
@@ -70,16 +70,16 @@ char primeiroLance()
     int maiorSomaJ1 = -1;
     int maiorSomaJ2 = -1;
 
-    // Õndice das melhores peÁas (por dupla ou soma) para cada jogador
+    // √çndice das melhores pe√ßas (por dupla ou soma) para cada jogador
     int indicePecaJ1 = -1;
     int indicePecaJ2 = -1;
 
 
     for (int i = 0; i < 28; i++)
     {
-        if (pecas[i].status == '1') // PeÁa do Jogador 1
+        if (pecas[i].status == '1') // Pe√ßa do Jogador 1
         {
-            // Verifica se È uma dupla (lado1 == lado2)
+            // Verifica se √© uma dupla (lado1 == lado2)
             if (pecas[i].lado1 == pecas[i].lado2)
             {
                 if (pecas[i].lado1 > maiorIgualJ1)
@@ -95,12 +95,12 @@ char primeiroLance()
             {
                 maiorSomaJ1 = soma;
 
-                // SÛ atualiza o Ìndice se ainda n„o houver uma peÁa dupla v·lida
+                // S√≥ atualiza o √≠ndice se ainda n√£o houver uma pe√ßa dupla v√°lida
                 if (indicePecaJ1 == -1)
                     indicePecaJ1 = i;
             }
         }
-        else if (pecas[i].status == '2') // PeÁa do Jogador 2
+        else if (pecas[i].status == '2') // Pe√ßa do Jogador 2
         {
             if (pecas[i].lado1 == pecas[i].lado2)
             {
@@ -122,7 +122,7 @@ char primeiroLance()
         }
     }
 
-    // ComparaÁ„o entre as maiores duplas
+    // Compara√ß√£o entre as maiores duplas
     if (maiorIgualJ1 > maiorIgualJ2)
     {
         pecas[indicePecaJ1].status = 'M';
@@ -149,7 +149,7 @@ char primeiroLance()
         return '2';
     }
 
-    // Se nenhuma dupla foi encontrada ou se est„o empatadas, compara maior soma
+    // Se nenhuma dupla foi encontrada ou se est√£o empatadas, compara maior soma
     if (maiorSomaJ1 > maiorSomaJ2)
     {
         pecas[indicePecaJ1].status = 'M';
@@ -175,7 +175,7 @@ char primeiroLance()
         return '2';
     }
 
-    // Caso especial: tudo igual, mas ainda tem uma peÁa do jogador 1
+    // Caso especial: tudo igual, mas ainda tem uma pe√ßa do jogador 1
     if (indicePecaJ1 != -1)
     {
         pecas[indicePecaJ1].status = 'M';
@@ -189,7 +189,7 @@ char primeiroLance()
         return '1';
     }
 
-    // Retorno padr„o de seguranÁa
+    // Retorno padr√£o de seguran√ßa
     return '1';
 }
 
@@ -204,7 +204,7 @@ void trocarJogador()
 }
 
 
-//Mostra as peÁas do jogador da vez
+//Mostra as pe√ßas do jogador da vez
 void iniciaJogo() {
     
 	if(contraMaquina==0 || (contraMaquina==1 && jogatual=='1'))
@@ -255,7 +255,7 @@ void jogar()
     menuJogo();
 }
 
-//executa a aÁao de jogar a peca
+//executa a a√ßao de jogar a peca
 void jogarPeca()
 {
     char letraEscolhida;
@@ -266,7 +266,7 @@ void jogarPeca()
     letraEscolhida = toupper(letraEscolhida);
     int pos = letraEscolhida - 'A';
 
-    // Mapear a letra para a posiÁ„o correta do vetor de peÁas do jogador
+    // Mapear a letra para a posi√ß√£o correta do vetor de pe√ßas do jogador
     int contador = 0;
     int indicePeca = -1;
     for (int i = 0; i < 28; i++)
@@ -297,7 +297,7 @@ void jogarPeca()
     int podeEsquerda = (l1 == mesaE || l2 == mesaE);
     int podeDireita  = (l1 == mesaD || l2 == mesaD);
 
-    //faz a verificaÁ„o se a peÁa pode ser jogada nas duas extremidades
+    //faz a verifica√ß√£o se a pe√ßa pode ser jogada nas duas extremidades
 	if (!podeEsquerda && !podeDireita)
     {
         limpatela();
@@ -308,7 +308,7 @@ void jogarPeca()
         return;
     }
 
-    //faz a verificaÁ„o se a peÁa pode ser jogada nas duas extremidades
+    //faz a verifica√ß√£o se a pe√ßa pode ser jogada nas duas extremidades
     char lado;
     if (podeEsquerda && podeDireita)
     {
@@ -326,7 +326,7 @@ void jogarPeca()
         lado = 'D';
     }
 
-    // Jogar a peÁa no lado escolhido
+    // Jogar a pe√ßa no lado escolhido
     if (lado == 'D')
     {
         if (l1 != mesaD)
@@ -363,7 +363,7 @@ void jogarPeca()
         mesaE = l1;
     }
 
-    // Atualiza a peÁa
+    // Atualiza a pe√ßa
     pecas[indicePeca].status = 'M';
     qtmesa++;
 
@@ -403,13 +403,13 @@ void comprarPeca() {
 }
 
 
-//passa a vez ao proximo jogador caso nao hajam peÁas jogaveis na mao do jogador e nao hajam peÁas no monte
+//passa a vez ao proximo jogador caso nao hajam pe√ßas jogaveis na mao do jogador e nao hajam pe√ßas no monte
 void passarVez()
 {
     int podeJogar = 0;
     int podeComprar = 0;
 
-    // Verifica se o jogador atual possui alguma peÁa jog·vel
+    // Verifica se o jogador atual possui alguma pe√ßa jog√°vel
     for (int i = 0; i < 28; i++)
     {
         if (pecas[i].status == jogatual)
@@ -423,7 +423,7 @@ void passarVez()
         }
     }
 
-    // Verifica se ainda h· peÁas disponÌveis para compra
+    // Verifica se ainda h√° pe√ßas dispon√≠veis para compra
     for (int i = 0; i < 28; i++)
     {
         if (pecas[i].status == 0)
@@ -433,7 +433,7 @@ void passarVez()
         }
     }
 
-    // toma a decis„o com base nas duas verificaÁıes
+    // toma a decis√£o com base nas duas verifica√ß√µes
     if (podeJogar)
     {
         limpatela();
@@ -472,7 +472,7 @@ void jogarSalvo()
     menuJogo();
 }
 
-//apÛs cada aÁ„o executada por um dos jogadores,as condiÁoes de fim de jogo sao verificadas
+//ap√≥s cada a√ß√£o executada por um dos jogadores,as condi√ßoes de fim de jogo sao verificadas
 void verificaFimDeJogo()
 {
     int pecasJ1 = 0, pecasJ2 = 0;
@@ -500,13 +500,13 @@ void verificaFimDeJogo()
                 pecas[i].lado2 == mesaE || pecas[i].lado2 == mesaD)
                 podeJogarJ2 = 1;
         }
-        else if (pecas[i].status == 0) // peÁas no monte
+        else if (pecas[i].status == 0) // pe√ßas no monte
         {
             pecasNoMonte++;
         }
     }
 
-    // Caso 1: Algum jogador ficou sem peÁas
+    // Caso 1: Algum jogador ficou sem pe√ßas
     if (pecasJ1 == 0 || pecasJ2 == 0)
     {
         limpatela();
@@ -527,7 +527,7 @@ void verificaFimDeJogo()
         return;
     }
 
-    // Caso 2: Ambos n„o podem jogar e monte est· vazio
+    // Caso 2: Ambos n√£o podem jogar e monte est√° vazio
     if (!podeJogarJ1 && !podeJogarJ2 && pecasNoMonte == 0)
     {
         limpatela();
@@ -556,7 +556,7 @@ void verificaFimDeJogo()
         return;
     }
 
-    // Caso contr·rio, o jogo continua
+    // Caso contr√°rio, o jogo continua
 }
 
 // Jogada da maquina
@@ -565,9 +565,9 @@ void jogadaMaquina() {
     int count = 0;
     int pecasCompradas = 0;
 
-    // Loop: continua comprando enquanto n„o houver peÁa jog·vel
+    // Loop: continua comprando enquanto n√£o houver pe√ßa jog√°vel
     while (1) {
-        // Busca peÁas jog·veis da m·quina
+        // Busca pe√ßas jog√°veis da m√°quina
         count = 0;
         for (int i = 0; i < 28; i++) {
             if (pecas[i].status == '2') {
@@ -579,12 +579,12 @@ void jogadaMaquina() {
             }
         }
 
-        if (count > 0) break; // encontrou peÁa jog·vel, sai do loop
+        if (count > 0) break; // encontrou pe√ßa jog√°vel, sai do loop
 
-        // Se n„o tem peÁa jog·vel, tenta comprar
+        // Se n√£o tem pe√ßa jog√°vel, tenta comprar
         int comprou = 0;
         for (int i = 0; i < 28; i++) {
-            if (pecas[i].status == 0) { // peÁa no monte
+            if (pecas[i].status == 0) { // pe√ßa no monte
                 pecas[i].status = '2';
                 pecasCompradas++;
                 comprou = 1;
@@ -593,7 +593,7 @@ void jogadaMaquina() {
         }
 
         if (!comprou) {
-            // N„o h· mais peÁas para comprar
+            // N√£o h√° mais pe√ßas para comprar
             mostrarJogadaMaquina(' ', 0, 0, 2); // passou a vez
             trocarJogador();
             apresentarMesa();
@@ -604,7 +604,7 @@ void jogadaMaquina() {
         }
     }
 
-    // Agora h· peÁas jog·veis
+    // Agora h√° pe√ßas jog√°veis
     int idx = jogadasPossiveis[rand() % count];
     int l1 = pecas[idx].lado1, l2 = pecas[idx].lado2;
     char lado;
@@ -616,7 +616,7 @@ void jogadaMaquina() {
     else if (podeEsquerda) lado = 'E';
     else lado = 'D';
 
-    // Coloca a peÁa na mesa
+    // Coloca a pe√ßa na mesa
     if (lado == 'D') {
         if (l1 != mesaD) { int temp = l1; l1 = l2; l2 = temp; }
         mesas[qtmesa].ladoE = l1; mesas[qtmesa].ladoD = l2;
@@ -631,12 +631,12 @@ void jogadaMaquina() {
     pecas[idx].status = 'M';
     qtmesa++;
 
-    // Mostra quantas peÁas comprou antes de jogar
+    // Mostra quantas pe√ßas comprou antes de jogar
     if (pecasCompradas > 0) {
         printf("A maquina comprou %d peca(s) antes de jogar.\n", pecasCompradas);
     }
 
-    mostrarJogadaMaquina(lado, l1, l2, 0); // 0 = jogou peÁa
+    mostrarJogadaMaquina(lado, l1, l2, 0); // 0 = jogou pe√ßa
 
     // Troca turno para jogador humano
     trocarJogador();
@@ -661,10 +661,10 @@ int salvarJogo(const char *nomeArquivo)
         return 1;
     }
 
-    // CabeÁalho: qtmesa jogatual mesaE mesaD mostrarPecasJ1 mostrarPecasJ2 contraMaquina
+    // Cabe√ßalho: qtmesa jogatual mesaE mesaD mostrarPecasJ1 mostrarPecasJ2 contraMaquina
     fprintf(f, "%d %d %d %d %d %d %d\n", qtmesa, (int)jogatual, mesaE, mesaD, mostrarPecasJ1, mostrarPecasJ2, contraMaquina);
 
-    // Salva as 28 peÁas: lado1 lado2 status (status como int)
+    // Salva as 28 pe√ßas: lado1 lado2 status (status como int)
     for (int i = 0; i < 28; i++) {
         fprintf(f, "%d %d %d\n", pecas[i].lado1, pecas[i].lado2, (int)pecas[i].status);
     }
@@ -693,11 +693,11 @@ int carregarJogo(const char *nomeArquivo)
     if (fscanf(f, "%d %d %d %d %d %d %d\n", &qtmesa, &jogatual_int, &mesaE, &mesaD, &mostrarPecasJ1, &mostrarPecasJ2, &contraMaquina) != 7)
     {
         fclose(f);
-        return 2; // formato inv·lido
+        return 2; // formato inv√°lido
     }
     jogatual = (char)jogatual_int;
 
-    // LÍ as 28 peÁas
+    // L√™ as 28 pe√ßas
     for (int i = 0; i < 28; i++) {
         int lado1, lado2, status_int;
         if (fscanf(f, "%d %d %d\n", &lado1, &lado2, &status_int) != 3) {
@@ -709,7 +709,7 @@ int carregarJogo(const char *nomeArquivo)
         pecas[i].status = (char)status_int;
     }
 
-    // LÍ as 28 mesas
+    // L√™ as 28 mesas
     for (int i = 0; i < 28; i++) {
         int le, ld;
         if (fscanf(f, "%d %d\n", &le, &ld) != 2) {
