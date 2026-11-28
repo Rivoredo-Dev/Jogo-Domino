@@ -1,19 +1,20 @@
-#  Jogo de Dominó - MVC
+# Jogo de Dominó - C++ (MVC)
 
-Uma implementação robusta do clássico jogo de dominó desenvolvida em C++, utilizando o padrão de arquitetura **MVC (Model-View-Controller)**.
+Jogo de dominó para terminal em C++, feito em grupo na PUC-SP (agosto de 2025). O código é dividido no padrão **MVC (Model-View-Controller)**.
 
-###  Arquitetura
-O projeto preza pela separação de responsabilidades para garantir um código escalável:
-* **Model:** Gerencia a lógica do jogo e o estado das peças.
-* **View:** Responsável pela interface e interação com o usuário.
-* **Controller:** Faz a ponte entre os dados e a interface, controlando o fluxo da partida.
+## Arquitetura
+- **Model** (`Dom_Model`): as peças e o estado do jogo.
+- **View** (`Dom_View`): menus e mensagens exibidas no terminal.
+- **Controller** (`Dom_Controller`): o fluxo da partida, ligando as regras às telas.
+- **Principal** (`Dom_PROJETO.cpp`): cria as peças e abre o menu inicial.
 
-###  Tecnologias
-* C++ Standard
-* Arquitetura MVC
+## Como executar
+Requer um compilador C++ (por exemplo, `g++`). O `Dom_PROJETO.cpp` já inclui os outros arquivos, então basta compilar ele:
 
-###  Como Executar
-1. Tenha um compilador C++ instalado (como o `g++`).
-2. Compile todos os arquivos:
-   ```bash
-   g++ Dom_PROJETO.cpp Dom_Controller.cpp Dom_Model.cpp Dom_View.cpp -o jogo_domino
+```bash
+g++ Dom_PROJETO.cpp -o jogo_domino
+./jogo_domino
+```
+
+## Autores (Grupo BGJP)
+Bruno Barreto Ferreira Leão, Guilherme Pereira de Rivoredo, João Paulo Vieira Costa e Pedro Henrique Freire Pereira.
